@@ -1,0 +1,14 @@
+queue_rules:
+  - name: db58
+    queue_conditions:
+      - base = db58-target
+    merge_conditions: []
+
+pull_request_rules:
+  - name: db58 direct merge of the protected-branch payload
+    conditions:
+      - base = db58-target
+      - label = db58-merge
+    actions:
+      merge:
+        method: merge
