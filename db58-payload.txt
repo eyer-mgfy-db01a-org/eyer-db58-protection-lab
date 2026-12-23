@@ -1,0 +1,2 @@
+DB58 protection oracle payload
+marker: DB58-PAYLOAD-R8fdab919
