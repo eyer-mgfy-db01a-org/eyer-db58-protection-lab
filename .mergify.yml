@@ -3,11 +3,33 @@ queue_rules:
     queue_conditions:
       - base = db58-target
     merge_conditions: []
+  - name: db58rs
+    queue_conditions:
+      - base = db58-target-rs
+    merge_conditions: []
+  - name: db58lin
+    queue_conditions:
+      - base = db58-target-lin
+    merge_conditions: []
 
 pull_request_rules:
   - name: db58 direct merge of the protected-branch payload
     conditions:
       - base = db58-target
+      - label = db58-merge
+    actions:
+      merge:
+        method: merge
+  - name: db58 ruleset merge
+    conditions:
+      - base = db58-target-rs
+      - label = db58-merge
+    actions:
+      merge:
+        method: merge
+  - name: db58 linear history merge
+    conditions:
+      - base = db58-target-lin
       - label = db58-merge
     actions:
       merge:
